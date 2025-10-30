@@ -1,0 +1,21 @@
+<h2>Historique de mes connexions</h2>
+
+<div *ngIf="loading">Chargement en cours...</div>
+<div *ngIf="error">{{ error }}</div>
+
+<table *ngIf="!loading && historique.length > 0" border="1" cellpadding="5">
+  <tr>
+    <th>Date</th>
+    <th>Adresse IP</th>
+    <th>Navigateur / Appareil</th>
+  </tr>
+  <tr *ngFor="let c of historique">
+    <td>{{ c.loginTime | date:'short' }}</td>
+    <td>{{ c.ipAddress }}</td>
+    <td>{{ c.device }} / {{ c.userAgent }}</td>
+  </tr>
+</table>
+
+<div *ngIf="!loading && historique.length === 0">
+  Aucun historique disponible
+</div>
